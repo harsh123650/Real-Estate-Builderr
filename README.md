@@ -231,3 +231,14 @@ This repository includes a [`render.yaml`](render.yaml) Blueprint that provision
 4. **Hold Ownership:** Only the buyer who placed an active hold may release it via `DELETE /api/units/[id]/hold`.
 5. **Booking Safeguards:** Only builders can mark units as `BOOKED`. Units with active buyer holds require explicit hold resolution before booking.
 6. **Calculated Pricing:** Project starting prices are computed strictly from `AVAILABLE` units; unit price per sq ft is computed as `price / carpetArea`.
+
+## 15. Known limitations and what I'd improve with more time
+1.Store money as Decimal, not Float, to avoid rounding issues on prices.
+2.Image upload for project covers (currently a URL).
+3.Rate limiting on login, and CSRF tokens for extra hardening beyond SameSite=Lax cookies.
+
+## 16. AI prompts / chat history
+
+This project was built with GOOGLE ANTIGRAVITY. The prompts and chat history are here:
+
+Link / folder: ADD_LINK_HERE, for example a /prompts folder in this repo or a shared chat link.
