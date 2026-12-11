@@ -168,6 +168,17 @@ Open [http://localhost:3000](http://localhost:3000).
      - `HOLD_EXPIRY_HOURS` (e.g. `48`)
    - Deploy (`npm run build` automatically runs `prisma generate && next build`) and verify `/api/health`, login, inventory grid, and holds.
 
+### Option C: Render.com (Blueprint or Web Service + Render PostgreSQL)
+This repository includes a [`render.yaml`](render.yaml) Blueprint that provisions both the Next.js Web Service and a PostgreSQL database automatically:
+1. Push your repository to GitHub (already linked to `Real-Estate-Builderr`).
+2. In the [Render Dashboard](https://dashboard.render.com), click **New + -> Blueprint** and select `Real-Estate-Builderr`.
+   - Or create a **PostgreSQL** database + **Web Service** manually with:
+     - **Build Command:** `npm ci --include=dev && npm run build`
+     - **Start Command:** `npx prisma migrate deploy && npx tsx prisma/seed.ts --if-empty && npm run start`
+     - **Health Check Path:** `/api/health`
+     - **Environment Variables:** `DATABASE_URL` (from Render PostgreSQL), `AUTH_SECRET` (random 32+ char string), `HOLD_EXPIRY_HOURS=48`
+3. Render automatically runs Prisma migrations and seeds the demo data once on first boot, then serves the live Next.js App Router app on `$PORT`.
+
 ### Option B: Vercel + Neon / Supabase
 1. **Provision PostgreSQL** and run `npx prisma migrate deploy` + `npx prisma db seed` as above.
 2. **Deploy to Vercel** with `DATABASE_URL`, `AUTH_SECRET`, and `HOLD_EXPIRY_HOURS` configured in Vercel Project Settings, then verify `GET /api/health`.

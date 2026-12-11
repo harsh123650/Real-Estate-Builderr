@@ -15,6 +15,17 @@ function formatUnitNumber(towerName: string, floor: number, seq: number): string
 }
 
 async function main() {
+  const onlyIfEmpty =
+    process.argv.includes("--if-empty") || process.env.SEED_IF_EMPTY === "true";
+
+  if (onlyIfEmpty) {
+    const existingUsers = await prisma.user.count();
+    if (existingUsers > 0) {
+      console.log("Database already contains users; skipping --if-empty seed.");
+      return;
+    }
+  }
+
   console.log("Seeding Real Estate Builder & Inventory database...");
 
   // Clean existing records in dependency order for idempotent seeding
