@@ -2,6 +2,10 @@
 
 A full-stack, role-based Real Estate Project Management and Unit Inventory Management System built with Next.js (App Router), TypeScript, Tailwind CSS, Prisma ORM, and PostgreSQL.
 
+Live URL: https://real-estate-builderr.onrender.com
+
+The app is on Render's free plan, so it sleeps after ~15 minutes of inactivity. The first load can take 30–60 seconds to wake up. After that it is fast.
+
 ---
 
 ## 1. Project Overview
