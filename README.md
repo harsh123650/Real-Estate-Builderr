@@ -247,4 +247,4 @@ This project was built with GOOGLE ANTIGRAVITY. The prompts and chat history are
 
 
 
-Link / folder: [ADD_LINK_HERE, for example a /prompts folder in this repo or a shared chat link.](https://drive.google.com/file/d/1qYr__ot5iqW0tFhSkmepezj8HoV57XUk/view?usp=sharing)
+Link / folder: [Prompt Drive Link](https://drive.google.com/file/d/1qYr__ot5iqW0tFhSkmepezj8HoV57XUk/view?usp=sharing)
